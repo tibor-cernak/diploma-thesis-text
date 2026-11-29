@@ -32,7 +32,7 @@ Kvôli potrebe jednotnej identifikácie zraniteľností naprieč rôznymi nástr
 ktorý slúži ako štandardizovaný systém na označovanie známych bezpečnostných zraniteľností. 
 S narastajúcim množstvom zraniteľností bolo potrebné určiť aj ich závažnosť, aby sa uprednostnili kritickejšie. Na tento účel vznikol
 systém CVSS (Common Vulnerability Scoring System), ktorý hodnotí závažnosť zraniteľnosti číselným skóre. 
-Neskôr tento systém doplnili aj iné ukazovatele, CISA KEV (Known Exploited Vulnerabilities) a EPSS (Exploit Prediction Scoring System)
+Neskôr tento systém doplnili aj iné ukazovatele, CISA KEV (Known Exploited Vulnerabilities) a EPSS (Exploit Prediction Scoring System).
 
 
 \subsection{Identifikácia zraniteľností}
@@ -48,8 +48,8 @@ CVE číslovacia autorita (CVE Numbering Authority - CNA) je organizácia opráv
 identifikátory a zabezpečuje vytvorenie a zverejnenie informácií o zraniteľnosti v danom zázname CVE.
 V čase písania tejto práce existuje vyše 500 CNA, pozostávajúcich z bezpečnostných spoločností, výskumných organizácií a dodávateľov
 softvéru a hardvéru, ako Microsoft, Apple, Cisco a pod. \cite{cvePartners}. Na Slovensku pôsobia tri organizácie s rolou CNA, z ktorých za zmienku 
-stoja Národné centrum kybernetickej bezpečnosti SK-CERT a spoločnosť ESET. Každá CNA dostáva blok identifikátorov CVE,
-ktoré následne priraďuje k novoobjaveným zraniteľnostiam v rámci svojej pôsobnosti.
+stoja Národné centrum kybernetickej bezpečnosti SK-CERT a spoločnosť ESET. 
+Každá CNA dostáva blok identifikátorov CVE, ktoré následne priraďuje k novoobjaveným zraniteľnostiam v rámci svojej pôsobnosti.
 
 \subsubsection*{CPE}
 
@@ -99,18 +99,32 @@ pričom MITRE z nich zostavuje aj rebríček najnebezpečnejších slabín CWE T
 spravidla priradená jedna alebo viac kategórií CWE, ktoré určujú typ slabín, čo spôsobujú danú zraniteľnosť.
 
 \subsection{Hodnotenie a prioritizácia zraniteľností}
-S narastajúcim počtom softvéru a zraniteľností a obmedzenými zdrojmi na ich odstránenie sa prioritizácia stáva čoraz dôležitejšou.
-Medzi základné ukazovatele patria závažnosť (CVSS), prevdepodobnosť zneužitia (EPSS) a potvrdené zneužitie v praxi 
-(CISA KEV)
+Počet zraniteľností v dnešnej dobe rastie prudko. 
+V roku 2025 NIST spracoval skoro 42000 CVE - o 45 \% viac než ktorýkoľvek predošlý rok \cite{nistNVDGrowth2026}.
+Táto zvýšená produktivita stále nestačí na to, aby sa stihli spracovať všetky podania CVE,
+ktoré narásli o 263 \% \cite{nistNVDGrowth2026} v období medzi rokmi 2020 a 2025.
+S narastajúcim počtom softvéru a zraniteľností a obmedzenými zdrojmi na ich riešenie sa prioritizácia stáva čoraz dôležitejšou.
+Ďalším argumentom pre prioritizáciu je skutočnosť, že reálne zneužitá je len malá časť publikovaných zraniteľností - 
+rádovo jednotky percent~\cite{jacobs2023exploit}.
+Medzi základné ukazovatele patria závažnosť (CVSS), pravdepodobnosť zneužitia (EPSS) a potvrdené zneužitie v praxi 
+(CISA KEV).
+
 
 \subsubsection*{CVSS}
 CVSS je otvorený štandard, ktorý spravuje organizácia FIRST a slúži na hodnotenie závažnosti zraniteľnosti 
 na stupnici od 0.0 do 10.0.
 Každé skóre možno previesť na kvalitatívne hodnotenie, ktorými sú None (0.0), Low (0.1-3.9), Medium (4.0-6.9), High (7.0-8.9) a Critical (9.0-10.0).
-CVSS skóre sa skladá a odvodzuje z troch skupín metrík: Základná (Base), Dočasná (Temporal) a Environmentálna (Environmental).
+CVSS skóre sa skladá a odvodzuje z troch skupín metrík (obrázok~\ref{fig:cvssMetriky}): základná (Base), dočasná (Temporal) a environmentálna (Environmental).
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/cvss_3_1_metrics.pdf}
+    \caption{Skupiny metrík CVSS v3.1. Prevzaté z ~\cite{firstCVSS31}.}
+    \label{fig:cvssMetriky}
+\end{figure}
 
 Základná metrika meria vnútorné vlastnosti samotnej zraniteľnosti, ktoré sa nemenia v závislosti od času a rôznych používateľských prostrediach.
-Pozostáva z metrík Zneužiteľnosti (Exploitability) a metrík Dopadu (Impact).
+Pozostáva z metrík zneužiteľnosti (Exploitability) a metrík dopadu (Impact).
 Zneužiteľnosť vyjadruje, ako ľahko a akými technickými prostriedkami sa dá zraniteľnosť zneužiť. Patria sem:
 \begin{itemize}
     \item Attack Vector (AV) - ako môže byť zraniteľnosť zneužitá (sieť, priľahlá sieť, lokálne, fyzicky).
@@ -119,14 +133,14 @@ Zneužiteľnosť vyjadruje, ako ľahko a akými technickými prostriedkami sa d�
     \item User Interaction (UI) - vyjadruje, či sa na zneužití musí podieľať aj iná osoba, než samotný útočník.
 \end{itemize}
 
-Metriky Dopadu vyjadrujú následky úspešného zneužitia na tri vlastnosti systému:
+Metriky dopadu vyjadrujú následky úspešného zneužitia na tri vlastnosti systému:
 \begin{itemize}
     \item Confidentiality (C) - vyjadruje mieru dopadu na dôvernosť údajov spravovaných systémom.
     \item Integrity (I) - meria vplyv zneužitej zraniteľnosti na spoľahlivosť a pravdivosť informácií.
     \item Availability (A) - určuje dopad na dostupnosť systému po úspešne zneužitej zraniteľnosti.
 \end{itemize}
 
-Medzi Základné metriky patrí ešte metrika Rozsah (Scope), ktorá hodnotí, či zraniteľnosť v jednom komponente
+Medzi základné metriky patrí ešte metrika Rozsah (Scope), ktorá hodnotí, či zraniteľnosť v jednom komponente
 ovplyvňuje aj ďalšie, oddelené komponenty mimo jeho bezpečnostného rozsahu.
 
 Dočasná metrika zohľadňuje, ako sa zraniteľnosť vyvíja v čase - napríklad aktuálny stav techník jej zneužitia, 
@@ -138,7 +152,7 @@ Obe skupiny metrík nie sú povinné a základné skóre iba upravujú.
 
 Vyššie opísané metriky zodpovedajú verzii CVSS v3.x, ktorá aj napriek tomu, že aktuálna verzia je CVSS v4.1, je v praxi najčastejšie používana.
 
-Verzia CVSS v4.0 prináša nové metriky, zjednodušuje existujúce a ponúka nové metódy na výpočet skóre \cite{cvssComparison2024}.
+Verzia CVSS v4.0 prináša nové metriky, zjednodušuje existujúce a ponúka nové metódy na výpočet skóre.
 Aktuálna verzia pridáva novú skupinu metrík Supplemental, ktorá neovplyvňuje výsledné CVSS skóre, ale poskytuje dodatočné informácie o zraniteľnosti, 
 a mení skupinu Temporal na Threat.
 Metrika Scope bola odstránená a nahradená rozdelením metriky dopadu na metriku dopadu zraniteľného systému (Vulnerable system) 
@@ -146,11 +160,32 @@ a metriku dopadu následných systémov (Subsequent systems).
 Attack Requirements (AT) je nová metrika v skupine Base, ktorá opisuje podmienky prostredia potrebné na úspešné zneužitie zraniteľnosti. 
 Oddeľuje ich od metriky Attack Complexity (AC), ktorá vo verzii CVSS 4.0 vyjadruje, aké obranné mechanizmy systému musí útočník prekonať.
 
+\subsubsection*{EPSS}
+
+Zatiaľ čo sa CVSS zaoberá závažnosťou a dopadom zraniteľnosti, EPSS je model strojového učenia, ktorý odhaduje 
+pravdepodobnosť, že zverejnená zraniteľnosť CVE bude zneužitá v praxi v priebehu nasledujúcich 30 dní.
+Pre každú zverejnenú zraniteľnosť vypočíta skóre v rozmedzí od 0 do 1, ktoré sa denne aktualizuje.
+
+Model EPSS spracúva pre každú zraniteľnosť približne 2 850 príznakov z rôznych zdrojov. 
+Medzi najsilnejšie príznaky patrí existencia exploit kódu, ktorý EPSS rieši detailnejšie podľa toho,
+kde bol zverejnený a ako moc je rozšírený. 
+Medzi ďalšie príznaky patria individuálne metriky CVSS z metrík zneužiteľnosti a metrík dopadu, informácie o 
+dodávateľoch a produktoch, a vek zraniteľnosti - pričom prekvapivo sú zraniteľnosti staršie ako dva roky
+zneužívané častejšie než zraniteľnosti staré menej ako mesiac \cite{firstEPSSHowItWorks}.
+Ďalej EPSS monitoruje, kde a do akej miery sa zraniteľnosť spomína u bezpečnostných dodávateľov, 
+na sociálnych sieťach a v neformálnych diskusných kanáloch. 
+
+tuto este v kratkosti napisem nieco o tom ML modeli (gradient boosted trees cez XGBoost), ze okrem pravd.
+model dava aj percentil, vztah k cvss - ze sa navzajom doplnaju, prinos pre prioritizaciu 
+
+\subsubsection*{CISA KEV}
 
 \section{Obmedzenia párovania softvéru na zraniteľnosti}
 \label{sec:obmedzeniaParovania}
+parovanie CPE na CVE, Windows problem so software inventory, ...
 
 
-\label{subsec:hodnoteniePrioritizacia}
+\section{Prehľad existujúcich nástrojov}
+\label{sec:prehladExistujucichNastrojov}
 
-
+napr. Wazuh, OpenVAS, Trivy,  podľa rozdelenia: agent vs. siet, open vs. commercial
