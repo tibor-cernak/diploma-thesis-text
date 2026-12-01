@@ -164,19 +164,74 @@ Oddeľuje ich od metriky Attack Complexity (AC), ktorá vo verzii CVSS 4.0 vyjad
 
 Zatiaľ čo sa CVSS zaoberá závažnosťou a dopadom zraniteľnosti, EPSS je model strojového učenia, ktorý odhaduje 
 pravdepodobnosť, že zverejnená zraniteľnosť CVE bude zneužitá v praxi v priebehu nasledujúcich 30 dní.
-Pre každú zverejnenú zraniteľnosť vypočíta skóre v rozmedzí od 0 do 1, ktoré sa denne aktualizuje.
+Pre každú zraniteľnosť vypočíta skóre v rozmedzí od 0 do 1, ktoré sa denne aktualizuje.
 
 Model EPSS spracúva pre každú zraniteľnosť približne 2 850 príznakov z rôznych zdrojov. 
 Medzi najsilnejšie príznaky patrí existencia exploit kódu, ktorý EPSS rieši detailnejšie podľa toho,
-kde bol zverejnený a ako moc je rozšírený. 
-Medzi ďalšie príznaky patria individuálne metriky CVSS z metrík zneužiteľnosti a metrík dopadu, informácie o 
-dodávateľoch a produktoch, a vek zraniteľnosti - pričom prekvapivo sú zraniteľnosti staršie ako dva roky
+kde bol zverejnený a ako veľmi je rozšírený. 
+Medzi ďalšie príznaky patria jednotlivé metriky CVSS zo skupín zneužiteľnosti a dopadu, informácie o 
+dodávateľoch a produktoch a vek zraniteľnosti - pričom prekvapivo sú zraniteľnosti staršie ako dva roky
 zneužívané častejšie než zraniteľnosti staré menej ako mesiac \cite{firstEPSSHowItWorks}.
 Ďalej EPSS monitoruje, kde a do akej miery sa zraniteľnosť spomína u bezpečnostných dodávateľov, 
 na sociálnych sieťach a v neformálnych diskusných kanáloch. 
 
-tuto este v kratkosti napisem nieco o tom ML modeli (gradient boosted trees cez XGBoost), ze okrem pravd.
-model dava aj percentil, vztah k cvss - ze sa navzajom doplnaju, prinos pre prioritizaciu 
+
+Pre každý deň existencie zraniteľnosti EPSS sleduje dvojicu údajov: stav zraniteľnosti v daný deň a to, či bola v ten deň zneužitá. 
+Na tento účel používa point-in-time architektúru, pri ktorej denný záznam každej zraniteľnosti zachytáva iba to, čo sa o nej v daný deň vedelo.
+Táto architektúra je nevyhnutná, pretože zohľadňuje stav informácií, ktoré boli v danom čase dostupné. 
+Odzrkadľuje tak podmienky, s akými pracujú odborníci aj útočníci, a pomáha poskytovať presnejšie predpovede pre novoodhalené zraniteľnosti. 
+To, či bola zraniteľnosť zneužitá, sa získava z pozorovanej exploitačnej aktivity, ktorú EPSS zhromažďuje od svojich partnerov.
+Trénovacie okno pokrýva približne 12 mesiacov histórie. Jeho dĺžka je dostatočne dlhá na to, aby sa model naučil vzťah medzi aktivitou zneužitia a tým, 
+čo sa o zraniteľnosti vie, a zároveň dosť krátka na to, aby sa nenaučil vzory, ktoré sú už neaktuálne.
+Trénovacie dáta pre aktuálnu verziu sa skladajú z približne 120 miliónov vzoriek, kde každá vzorka predstavuje 
+jednu zraniteľnosť v jeden deň, pričom vo viac než 1,6 milióna z nich bolo zaznamenané zneužitie.
+
+% \begin{figure}[ht]
+%     \centering
+%     \includegraphics[width=1\textwidth]{images/epss_distribution.pdf}
+%     \caption[Rozdelenie EPSS pravdepodobnosti]{Rozdelenie EPSS pravdepodobnosti naprieč publikovanými CVE (k 1.\,12.\,2026). Vlastné spracovanie dát EPSS~\cite{firstEPSSData}.}
+%     \label{fig:epssDistribution}
+% \end{figure}
+
+% Na grafe \ref{fig:epssDistribution} je znázornené pravdepodobnostné rozdelenie skóre EPSS pre viac ako 410 000 zraniteľností k decembru 2026.
+
+\begin{table}[ht]
+  \centering
+  \begin{tabular}{lrr}
+  \hline
+  EPSS pravdepodobnosť & Počet CVE & Podiel \\
+  \hline
+  $<5\%$      & 384\,529 & 92,41\,\% \\
+  $5\%-50\%$ & 27\,092  & 6,51\,\%  \\
+  $50\%-90\%$  & 3\,616   & 0,87\,\%  \\
+  $\geq 90\%$   & 866      & 0,21\,\%  \\
+  \hline
+  Spolu          & 416\,103 & 100\,\%   \\
+  \hline
+  \end{tabular}
+  \caption{Rozdelenie EPSS skóre naprieč publikovanými CVE k~1.\,12.\,2026. Vlastné spracovanie dát EPSS~\cite{firstEPSSData}.}
+  \label{tab:epssBands}
+\end{table}
+
+Tabuľka \ref{tab:epssBands} znázorňuje rozdelenie EPSS skóre pre viac ako 416 000 zraniteľností zverejnené k decembru 2026.
+V tabuľke~\ref{tab:epssBands} vidno, že drvivá väčšina zraniteľností dosahuje skóre nižšie ako 5~\%. 
+To zodpovedá už spomenutému údaju, že reálne je zneužitá len malá časť zraniteľností~\cite{jacobs2023exploit}.
+
+Keďže je EPSS skóre skutočná pravdepodobnosť, dá sa využiť v matematických výpočtoch na odhad hrozby,
+napríklad s hodnotami EPSS preškálovanými podľa pravidiel organizácie.
+Zároveň však môže byť náročné interpretovať samotnú hodnotu pravdepodobnosti, najmä keď sa väčšina hodnôt nachádza v úzkom rozsahu blízko nuly.
+
+Na vyriešenie tohto problému poskytuje EPSS percentil, ktorý vyjadruje pozíciu daného skóre voči všetkým ostatným~\cite{firstEPSSPercentile}.
+Napríklad skóre 5~\%, ktoré sa objektívne zdá byť nízkou pravdepodobnosťou, sa v našich dátach nachádza približne 
+na 92.~percentile~\cite{firstEPSSData}, čo ho zaraďuje medzi najvyššie hodnotené v celom rozsahu EPSS.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.85\textwidth]{images/epss_percentile.pdf}
+    \caption[Vzťah EPSS pravdepodobnosti a percentilu]{Vzťah medzi EPSS pravdepodobnosťou a percentilom (k~1.\,12.\,2026). Vlastné spracovanie dát EPSS~\cite{firstEPSSData}.}
+    \label{fig:epssPercentile}
+\end{figure}
+
 
 \subsubsection*{CISA KEV}
 
