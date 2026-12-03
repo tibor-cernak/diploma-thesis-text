@@ -162,8 +162,8 @@ Oddeľuje ich od metriky Attack Complexity (AC), ktorá vo verzii CVSS 4.0 vyjad
 
 \subsubsection*{EPSS}
 
-Zatiaľ čo sa CVSS zaoberá závažnosťou a dopadom zraniteľnosti, EPSS je model strojového učenia, ktorý odhaduje 
-pravdepodobnosť, že zverejnená zraniteľnosť CVE bude zneužitá v praxi v priebehu nasledujúcich 30 dní.
+EPSS je model strojového učenia, ktorý odhaduje pravdepodobnosť, že zverejnená zraniteľnosť 
+CVE bude zneužitá v praxi v priebehu nasledujúcich 30 dní.
 Pre každú zraniteľnosť vypočíta skóre v rozmedzí od 0 do 1, ktoré sa denne aktualizuje.
 
 Model EPSS spracúva pre každú zraniteľnosť približne 2 850 príznakov z rôznych zdrojov. 
@@ -232,8 +232,65 @@ na 92.~percentile~\cite{firstEPSSData}, čo ho zaraďuje medzi najvyššie hodno
     \label{fig:epssPercentile}
 \end{figure}
 
+Cieľom prioritizácie je venovať obmedzené zdroje predovšetkým tým zraniteľnostiam, ktoré predstavujú skutočnú hrozbu.
+V článku \cite{jacobs2023exploit} sa jednotlivé stratégie v kontexte riadenia zraniteľností
+hodnotia dvoma metrikami: efektivita a pokrytie.
+Efektivita vyjadruje, koľko zo všetkých odstránených zraniteľností bolo skutočne zneužitých.
+Pokrytie zase hovorí, koľko zo všetkých zraniteľností, ktoré sú zneužívané, bolo skutočne odstránených.
+V pojmoch strojového učenia zodpovedá efektivita presnosti (precision) a pokrytie senzitivite (recall).
+
+Autori porovnávali dve stratégie: prvá využívala na odstránenie zraniteľností skóre CVSS v3.x, zatiaľ čo druhá EPSS v3. 
+Tabuľka~\ref{tab:strategieNamaha} porovnáva pokrytie pri konštantnom objeme
+opráv, teda počte zraniteľností, ktoré je potrebné odstrániť. 
+Na dosiahnutie tohto objemu by stratégia s využitím CVSS odstránila zraniteľnosti so základným skóre rovným alebo vyšším ako 9,1 a dosiahla by pokrytie 33,5\%.
+Stratégia EPSS v3 by pri rovnakom objeme dosiahla pokrytie 90,4\%.
+Z toho vyplýva, že pri rovnakom počte odstránených zraniteľností zachytí stratégia založená na EPSS v3 skoro trojnásobne viac 
+reálne zneužívaných zraniteľností.
+
+\begin{table}[ht]
+  \centering
+  \begin{tabular}{lrr}
+  \hline
+  Stratégia & Pokrytie & Objem opráv \\
+  \hline
+  CVSS v3.x & 33,5\,\% & 15,1\,\% \\
+  EPSS v3   & 90,4\,\% & 15,3\,\% \\
+  \hline
+  \end{tabular}
+  \caption{Pri približne rovnakej námahe dosahuje EPSS v3 výrazne vyššie pokrytie než CVSS~\cite{jacobs2023exploit}.}
+  \label{tab:strategieNamaha}
+\end{table}
+
+Podobne tabuľka~\ref{tab:strategiePokrytie} porovnáva rovnaké stratégie pri konštantnom pokrytí, teda pri rovnakom 
+podiele reálne zneužívaných zraniteľností, ktoré sa podarí zachytiť.
+CVSS stratégia by dosiahla pokrytie 82\% tým, že by odstránila zraniteľnosti so základným skóre 7 a vyšším, čo by predstavovalo 58,1 \% všetkých
+zverejnených CVE. Rovnaké pokrytie by dosiahla stratégia EPSS v3 odstránením zraniteľností so skóre 0,088 a viac, pričom by
+stačilo odstrániť len 7,3 \% CVE. Z toho vyplýva, že použitie EPSS stratégie znižuje množstvo úsilia potrebného na opravu
+kritických zraniteľností osemnásobne oproti stratégii CVSS.
+
+\begin{table}[ht]
+  \centering
+  \begin{tabular}{lrr}
+  \hline
+  Stratégia & Pokrytie & Objem opráv \\
+  \hline
+  CVSS v3.x & 82,1\,\% & 58,1\,\% \\
+  EPSS v3   & 82,0\,\% & \ 7,3\,\% \\
+  \hline
+  \end{tabular}
+  \caption{Na dosiahnutie rovnakého pokrytia potrebuje EPSS v3 podstatne menšiu námahu než CVSS~\cite{jacobs2023exploit}.}
+  \label{tab:strategiePokrytie}
+\end{table}
+
+Z týchto porovnaní by sa mohlo zdať, že CVSS je na prioritizáciu nevhodné, treba si však uvedomiť, že na tento účel nikdy nebolo určené.
+CVSS vyjadruje závažnosť zraniteľnosti a jej dopad v najhoršom možnom prípade - teda za predpokladu, že k zneužitiu skutočne dôjde.
+Obe metriky sa navzájom dopĺňajú - zraniteľnosť môže mať vysoké CVSS skóre, ale nízke EPSS skóre (kritická zraniteľnosť s malou pravdepodobnosťou
+zneužitia), a naopak nízke CVSS skóre, ale vysoké EPSS skóre (menej závažná, ale aktívne zneužívaná).
 
 \subsubsection*{CISA KEV}
+
+Ďalším významným signálom pre prioritizáciu zraniteľností je jej prítomnosť v katalógu CISA KEV, obsahujúci
+zraniteľnosti, ktoré boli skutočne zneužité v praxi. 
 
 \section{Obmedzenia párovania softvéru na zraniteľnosti}
 \label{sec:obmedzeniaParovania}
