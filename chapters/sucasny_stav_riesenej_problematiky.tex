@@ -289,8 +289,20 @@ zneužitia), a naopak nízke CVSS skóre, ale vysoké EPSS skóre (menej závaž
 
 \subsubsection*{CISA KEV}
 
-Ďalším významným signálom pre prioritizáciu zraniteľností je jej prítomnosť v katalógu CISA KEV, obsahujúci
-zraniteľnosti, ktoré boli skutočne zneužité v praxi. 
+Ďalším významným signálom je prítomnosť zraniteľnosti v katalógu CISA KEV, ktorý
+obsahuje zraniteľnosti, ktoré boli skutočne zneužité v praxi \cite{cisaKEV}. 
+Katalóg spravuje americká agentúra CISA (Cybersecurity and Infrastructure Security Agency). 
+Aby bola zraniteľnosť zaradená do KEV katalógu, musí spĺňať nasledujúce podmienky:
+\begin{itemize}
+    \item \textbf{pridelené CVE ID} - zraniteľnosť musí mať pridelený CVE identifikátor od autorizovanej CVE číslovacej autority
+    \item \textbf{existujúci dôkaz o aktívnom zneužití v praxi} - za aktívne zneužívanú zraniteľnosť KEV považuje takú zraniteľnosť, 
+        pri ktorej existujú spoľahlivé dôkazy, že došlo k pokusu alebo úspešnému spusteniu škodlivého kódu na systéme bez súhlasu vlastníka.
+    \item \textbf{existujúce jasné nápravné opatrenie} - musí existovať konkrétne nápravné opatrenie, napríklad aktualizácia od dodávateľa systému.
+\end{itemize}
+
+Článok \cite{jacobs2023exploit} skúmal stratégiu prioritizácie opravujúcu výlučne zraniteľnosti prítomné v KEV. 
+Táto stratégia dosiahla pomerne vysokú efektivitu 53,2 \% odstránením iba 0,5~\% všetkých zverejnených CVE. 
+Avšak tento prístup dosiahol pokrytie iba 5,9 \%, preto samotný KEV na prioritizáciu nestačí.
 
 \section{Obmedzenia párovania softvéru na zraniteľnosti}
 \label{sec:obmedzeniaParovania}
