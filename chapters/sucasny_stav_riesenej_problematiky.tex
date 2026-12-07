@@ -306,10 +306,103 @@ Avšak tento prístup dosiahol pokrytie iba 5,9 \%, preto samotný KEV na priori
 
 \section{Obmedzenia párovania softvéru na zraniteľnosti}
 \label{sec:obmedzeniaParovania}
-parovanie CPE na CVE, Windows problem so software inventory, ...
 
+Cieľom správy zraniteľností je priebežne znižovať bezpečnostné riziko systému.
+Na dosiahnutie tohto cieľa je potrebné presné mapovanie nainštalovaného softvéru na známe zraniteľnosti CVE,
+spravidla prostredníctvom normalizácie zozbieraného názvu softvéru na identifikátor CPE.
+Tento koncepčne jednoduchý krok so sebou prináša niekoľko výziev.
+
+Nie každé CVE má priradené CPE, čo znemožňuje automatizovanú detekciu danej zraniteľnosti.
+Naprieč CVE zverejnenými od roku 2014 (n~=~255\,942) nemá pri svojom zverejnení priradené CPE až
+96,7\,\% z nich a ani po 90 dňoch ho stále nemá 24,2\,\%~\cite{albedah2026metadata}.
+Navyše medzi prvým zverejnením CVE a priradením jeho CPE existuje značný časový odstup:
+medián doby priradenia dosiahol v roku 2024 až 69 dní~\cite{albedah2026metadata}.
+O závažnosti tohto odstupu svedčí, že spomedzi reálne zneužitých CVE ich bolo
+71,9\,\% zneužitých skôr, než im bolo priradené CPE~\cite{albedah2026metadata}.
+Situáciu ďalej zhoršuje nárast objemu neobohatených CVE, ktorý NIST eviduje od začiatku roka 2024, keďže počet podaní
+prevýšil kapacitu na ich spracovanie~\cite{nistNVDGrowth2026}. 
+NIST v roku 2026 navyše zmenil prioritizáciu obohacovania - plne obohacuje už len vybrané kategórie CVE 
+(ako napríklad CVE nachádzajúce sa v katalógu CISA KEV)~\cite{nistNVDGrowth2026}.
+
+Ďalším problémom je nejednoznačné mapovanie názvov. 
+Údaje o softvéri, získané či už z inventára nainštalovaného softvéru, zo systémových logov
+alebo zo sieťových skenerov, často obsahujú skratky, aliasy, neúplné polia alebo sú špecificky
+pomenované podľa dodávateľa, čo následne sťažuje prevod na CPE~\cite{wei2026banner}.
+Takéto rozdiely medzi zozbieraným názvom a CPE vedú pri párovaní
+k falošne pozitívnym aj falošne negatívnym výsledkom~\cite{wei2026banner}.
 
 \section{Prehľad existujúcich nástrojov}
 \label{sec:prehladExistujucichNastrojov}
+
+\subsection{Agentový a bezagentový prístup}
+Nástroje na zber údajov nainštalovaného softvéru na koncovom hosťovi vieme rozdeliť na dve skupiny:
+agentové a bezagentové.
+
+
+TODO: TU SA SPYTAT NA VALIDACIU DOKUMENTU SKOLITELA
+
+Pri agentovom prístupe beží agent priamo na koncovom zariadení, zisťuje nainštalovaný
+softvér a komunikuje s jedným alebo viacerými servermi, ktoré spravujú rozmiestnených
+agentov.
+Tento prístup je vhodný pre prostredia, kde prevažujú zariadenia, ktoré nie sú stále pripojené
+k sieti, ako sú notebooky a smartfóny~\cite{souppaya2013patch}.
+Agentový prístup má však niekoľko obmedzení. Agent spravidla na svoj beh vyžaduje
+administrátorský prístup, čím samotný nástroj rozširuje útočnú
+plochu systému. Na zariadeniach bez priameho administrátorského prístupu k operačnému
+systému, ako sú mnohé vstavané zariadenia či riadiace systémy, nie je možné agenta
+spustiť. Prístup zároveň vyžaduje zvýšené úsilie správcu, keďže
+agenta treba nasadiť a udržiavať na každom zariadení; o zariadeniach, na ktorých agent
+nainštalovaný nie je, nástroj neposkytuje žiadne informácie~\cite{souppaya2013patch}.
+Samotný agent sa navyše stáva softvérom s vlastným životným cyklom, ktorý treba spravovať.
+
+Bezagentový prístup využíva jeden alebo viacero serverov, ktoré vykonávajú sieťové skenovanie koncových zariadení. 
+Hlavnou výhodou tohto prístupu je, že nie je potrebná inštalácia a spustenie agenta priamo na zariadení.
+Nevýhodou je, že skenované sú iba zariadenia, ktoré sú pripojené do lokálnej siete práve v momente skenovania~\cite{souppaya2013patch}.
+Navyše častým problémom bývajú sieťové bezpečnostné prvky (napr. firewally), ktoré blokujú skenovanie.
+Podľa úrovne prístupu ho ďalej delíme na: neautentifikované a autentifikované skenovanie.
+Neautentifikované skenovanie sa pozerá na zariadenie zvonku tak, ako ho vidí útočník - teda 
+skenuje otvorené porty, konfigurácie TLS, atď. 
+Pri autentifikovanom skenovaní sa skener dokáže prihlásiť cez vzdialený prístup a získava údaje zvnútra 
+systému, ako je napríklad nainštalovaný softvér, jeho verzie a konfigurácia.
+Teda autentifikované bezagentové skenovanie a agentový prístup majú spravidla podobný pohľad na systém.
+
+\subsection{Wazuh}
+
+Wazuh je bezplatná open-source bezpečnostná platforma kombinujúca XDR (Extended Detection and Response) a 
+SIEM (Security Information and Event Management)~\cite{wazuhDocs}. Architektúra Wazuh sa skladá z častí:
+\begin{itemize}
+    \item \textbf{Wazuh agent} - multiplatformová aplikácia, ktorá je nasadená na koncových zariadeniach, ako 
+    sú počítače, laptopy, servery alebo virtuálne stroje. Nepretržite zbiera logy a údaje o systéme.
+    \item \textbf{Wazuh server} - prijíma a analyzuje údaje od agentov, ktorých zároveň spravuje a monitoruje.
+    \item \textbf{Wazuh indexer} - slúži na ukladanie a vyhľadávanie upozornení generovaných serverom. 
+    \item \textbf{Wazuh dashboard} - webové rozhranie určené na získavanie, analýzu a vizualizáciu údajov.
+\end{itemize}
+
+Wazuh patrí medzi nástroje s agentovým prístupom. 
+Agent na koncovom zariadení zozbiera údaje o inventári systému, ktoré následne odosiela na server,
+kde ich modul Vulnerability Detection analyzuje a koreluje s dátami o zraniteľnostiach z platformy Wazuh
+Cyber Threat Intelligence (CTI), ktorá zhromažďuje údaje z rôznych zdrojov~\cite{wazuhDocs}.
+Keď modul nájde zhodu medzi známou zraniteľnosťou a nainštalovaným softvérom na monitorovanom koncovom 
+zariadení, označí ju a vygeneruje upozornenie.
+
+\subsection{OpenVAS}
+
+OpenVAS je bezplatný open-source skener zraniteľností, vyvíjaný nemeckou firmou Greenbone. 
+Architektúra je rozdelená do troch hlavných častí:
+\begin{itemize}
+    \item \textbf{OpenVAS scanner} - skenovací engine, ktorý riadi samotné skenovanie a vykonáva VT (Vulnerability Tests)
+    na cieľových zariadeniach. Testy čerpá z denne aktualizovanej databázy testov zraniteľností
+    napísaných v jazyku NASL (Nessus Attack Scripting Language)~\cite{greenboneOpenvas}. 
+    \item \textbf{gvmd (Greenbone Vulnerability Management Daemon)} - centrálna služba, ktorá riadi skener, používateľov, plánované 
+    úlohy a ukladá výsledky do databázy
+    \item \textbf{GSA (Greenbone Security Assistant)} - webové rozhranie na prácu so skenmi a ich výsledkami
+\end{itemize}
+
+Skenovanie môže prebiehať dvoma spôsobmi. Neautentifikovaný sken vidí zariadenie zvonka, tak ako by ho videl útočník.
+Pri autentifikovanom skene sa skener prihlási do cieľového systému a spustí lokálne bezpečnostné kontroly
+(LSC - Local Security Checks)~\cite{greenboneScanning}.
+Pri týchto kontrolách komponent Notus namiesto spúšťania samostatného NASL skriptu
+pre každú zraniteľnosť načíta zoznam nainštalovaného softvéru a naraz ho porovná so zoznamom 
+známych zraniteľných programov pre daný operačný systém, čím urýchľuje detekciu zraniteľností~\cite{greenboneOpenvas}.
 
 napr. Wazuh, OpenVAS, Trivy,  podľa rozdelenia: agent vs. siet, open vs. commercial
