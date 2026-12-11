@@ -4,6 +4,11 @@
 \section{Správa zraniteľností}
 \label{sec:spravaZranitelnosti}
 
+Zraniteľnosť je slabina v informačnom systéme, jeho bezpečnostných postupoch, vnútorných kontrolách alebo implementácii, ktorú môže útočník zneužiť.~\cite{nist80030}
+Jej zneužitie môže mať za následok narušenie jedného alebo viacerých z troch hlavných pilierov informačnej bezpečnosti, a to sú
+dôvernosť, integrita a dostupnosť informácií, tiež známe pod pojmom CIA triáda (Confidentiality, Integrity, Availability).
+
+
 Súčasné organizácie prevádzkujú veľké množstvo zariadení, v ktorých sa inštalovaný softvér a jeho konfigurácia neustále mení.
 Táto dynamika je ešte viac posilnená zmenami v prostredí zraniteľností, kde sú nové zraniteľnosti objavované a verejne zverejňované denne.
 Nedostatočná inventarizácia a oneskorená detekcia zraniteľných verzií softvéru môže predstavovať významné bezpečnostné riziko.
@@ -89,7 +94,7 @@ spravuje už spomínaný NIST v rámci databázy NVD (National Vulnerability Dat
 V praxi pri správe zraniteľností sa po vygenerovaní zoznamu nainštalovaného softvéru a jeho verzií tento softvér najprv 
 namapuje na zodpovedajúce identifikátory CPE, a to buď pomocou preddefinovaných priradení, alebo automatizovaných nástrojov.
 Príslušné identifikátory CPE sa následne použijú na vyhľadanie zodpovedajúcich záznamov CVE cez rozhranie NVD NIST API.
-Toto mapovanie softvéru s jeho verziou na CPE má však viacero obmedzení, ktorým sa venujeme v \ref{sec:obmedzeniaParovania}.
+Toto mapovanie softvéru s jeho verziou na CPE má však viacero obmedzení, ktorým sa venujeme v časti~\ref{sec:obmedzeniaParovania}.
 
 \subsubsection*{CWE}
 CWE (Common Weakness Enumeration) je štandardizovaný zoznam bežných typov slabín softvéru a hardvéru, ktoré môžu mať dopad na bezpečnosť, 
@@ -100,7 +105,7 @@ spravidla priradená jedna alebo viac kategórií CWE, ktoré určujú typ slab�
 
 \subsection{Hodnotenie a prioritizácia zraniteľností}
 Počet zraniteľností v dnešnej dobe rastie prudko. 
-V roku 2025 NIST spracoval skoro 42000 CVE - o 45 \% viac než ktorýkoľvek predošlý rok \cite{nistNVDGrowth2026}.
+V roku 2025 NIST spracoval skoro 42\,000 CVE - o 45 \% viac než ktorýkoľvek predošlý rok \cite{nistNVDGrowth2026}.
 Táto zvýšená produktivita stále nestačí na to, aby sa stihli spracovať všetky podania CVE,
 ktoré narásli o 263 \% \cite{nistNVDGrowth2026} v období medzi rokmi 2020 a 2025.
 S narastajúcim počtom softvéru a zraniteľností a obmedzenými zdrojmi na ich riešenie sa prioritizácia stáva čoraz dôležitejšou.
@@ -304,6 +309,113 @@ Aby bola zraniteľnosť zaradená do KEV katalógu, musí spĺňať nasledujúce
 Táto stratégia dosiahla pomerne vysokú efektivitu 53,2 \% odstránením iba 0,5~\% všetkých zverejnených CVE. 
 Avšak tento prístup dosiahol pokrytie iba 5,9 \%, preto samotný KEV na prioritizáciu nestačí.
 
+\section{Hodnotenie rizika}
+\label{sec:hodnotenieRizika}
+Na informované a predovšetkým správne rozhodnutia o zlepšení bezpečnosti IT prostredia
+potrebujeme kvantitatívne vyhodnotiť bezpečnostný stav systému. Jednotlivé spomenuté
+systémy (CVSS, EPSS, ...) sa však líšia cieľmi, metodikami aj výstupmi, a preto neexistuje jeden štandardný
+spôsob ich použitia, ktorý by k takýmto rozhodnutiam viedol~\cite{koscinski2025conflicting}.
+
+Riziko vyjadruje, do akej miery je systém ohrozený, a závisí od dvoch faktorov -
+pravdepodobnosti, že nežiaduca udalosť nastane, a dopadu, ktorý by spôsobila~\cite{nist80030}.
+Tento vzťah sa bežne vyjadruje ako ich súčin:
+\begin{equation}
+    \text{Riziko} = \text{Pravdepodobnosť} \times \text{Dopad}.
+    \label{eq:riziko}
+\end{equation}
+
+Zo vzorca~\eqref{eq:riziko} sa môže zdať, že pri výpočte rizika jednotlivej zraniteľnosti dosadíme za 
+pravdepodobnosť jej hodnotu EPSS a za dopad jej skóre CVSS.
+Tento prístup je chybný, a to hneď z niekoľkých dôvodov. 
+Samotná CVSS v4.0 FAQ priamo hovorí, že CVSS-B Base skóre nepredstavuje riziko~\cite{cvssFAQv4}.
+Ďalej všetky jednotlivé CVSS metriky sú už obsiahnuté v EPSS ako vstupné príznaky, 
+pričom ich váhu určuje model podľa skutočnej aktivity zneužitia~\cite{firstEPSSUsing}.
+Hlavným dôvodom je ale skutočnosť, že EPSS je kalibrovaná pravdepodobnosť, zatiaľ čo CVSS je ordinálne
+poradie vytvorené expertným úsudkom bez overenia voči reálnemu zneužívaniu, a po ich vynásobení
+dostávame číslo bez interpretovateľného významu~\cite{firstEPSSUsing}.
+
+Neexistuje štandardný spôsob agregácie skóre jednotlivých zraniteľností do jedného
+skóre celého systému~\cite{homer2013aggregating}~\cite{lei2022hybrid}. 
+Existujú však sofistikovanejšie prístupy, ktoré ho počítajú cez graf útokov (angl. attack graph, AG)
+- orientovaný acyklický graf znázorňujúci možné postupy útočníka~\cite{cheng2012aggregating}.
+Tento prístup je však zložitý, keďže okrem informácií o zraniteľnostiach softvéru na zariadení treba
+získať aj údaje o sieti a identifikovať predpoklady a následky zneužitia každej zraniteľnosti.
+
+Na výpočet pravdepodobnosti, že aspoň jedna z $n$ zraniteľností bude zneužitá v priebehu 30 dní,
+za predpokladu, že udalosť zneužitia medzi jednotlivými zraniteľnosťami sú navzájom nezávislé, môžeme využiť výpočet:
+\begin{equation}
+    P = 1 - \prod_{i=1}^{n}(1 - p_i)
+    \label{eq:epss_aggregation}
+\end{equation}
+kde $p_i$ je EPSS skóre $i$-tej zraniteľnosti a $n$ je ich počet.
+Napríklad pri 100 zraniteľnostiach, z ktorých každá má EPSS skóre 0,05, je pravdepodobnosť,
+že aspoň jedna bude v priebehu 30 dní zneužitá, približne 99,4\%.~\cite{firstEPSSUsing}.
+
+Tradičné prístupy nezohľadňujú kontext aktíva, teda kritickosť zariadenia vyplývajúcu
+z jeho postavenia v sieti, roly a ďalších faktorov~\cite{scott2025workstation}. Ak máme
+napríklad dve zariadenia - jedno vnútorné koncové zariadenie s kritickou zraniteľnosťou
+(CVSS 9,8) a druhé zariadenie vystavené do internetu s menej závažnou zraniteľnosťou
+(CVSS 5,7) - často je z hľadiska celkovej bezpečnosti správnejšie odstrániť najprv tú menej
+závažnú zraniteľnosť, keďže zariadenie na perimetri je ľahšie dostupné pre útočníka.
+Model prioritizácie navrhnutý v~\cite{scott2025workstation}, ktorý zohľadňuje kontext aktíva,
+vieme koncepčne vyjadriť vzťahom:
+\begin{equation}
+    \text{Risk} = \frac{\text{Závažnosť zraniteľnosti} \times \text{Citlivosť aktíva}}
+                       {\text{Zmierňujúce opatrenia}}
+    \label{eq:scott_equation}
+\end{equation}
+Ďalšie signály, ako sú pravdepodobnosť
+zneužitia (EPSS), potvrdené zneužitie (CISA KEV) a úroveň oprávnení, sa pridávajú nad
+tento vzťah v rozhodovacích pravidlách, ktoré každú zraniteľnosť zaradia do jednej z troch
+prioritných úrovní na základe rizikovej tolerancie organizácie a vystavenia koncových 
+zariadení riziku~\cite{scott2025workstation}.
+
+Podobný princíp na výpočet rizikového skóre používa komerčný nástroj Qualys,
+ktorý bližšie opisujeme v časti~\ref{subsec:qualys}.
+Qualys TruRisk je celkové rizikové skóre aktíva, ktoré agreguje skóre jednotlivých
+zraniteľností (Qualys Detection Score, QDS) vážené podľa ich závažnosti a výsledok
+násobí skóre kritickosti aktíva (Asset Criticality Score, ACS)~\cite{qualysTruRisk}:
+\begin{equation}
+    \text{TruRisk} \approx \text{ACS} \times \sum_i W_i \cdot \text{QDS}_i
+    \label{eq:trurisk}
+\end{equation}
+
+Alternatívou k číselnému skórovaniu je rozhodovací prístup SSVC 
+(Stakeholder-Specific Vulnerability Categorization), ktorého výstupom nie je číslo,
+ale kategorické rozhodnutie o tom, ako so zraniteľnosťou naložiť.
+SSVC ho určuje pomocou rozhodovacieho stromu.
+Vo verzii CISA sú to konkrétne akcie~\cite{cisaSSVCguide}::
+\begin{itemize}
+    \item \textbf{Track} - zraniteľnosť nevyžaduje žiadne opatrenia, 
+    organizácia ju bude naďalej sledovať a vyrieši ju v bežných termínoch.
+    \item \textbf{Track*} - zraniteľnosť kvôli niektorým špecifickým charakteristikám treba
+    pozornejšie sledovať.
+    \item \textbf{Attend} - zraniteľnosť si vyžaduje pozornosť zodpovedných pracovníkov,
+    treba ju vyriešiť skôr ako zvyčajne.
+    \item \textbf{Act} - zraniteľnosť si vyžaduje pozornosť zodpovedných pracovníkov aj vedenia, 
+    treba ju vyriešiť čo najskôr.
+\end{itemize}
+
+Strom určuje rozhodnutie na základe niekoľkých rozhodovacích uzlov:
+stavu zneužitia zraniteľnosti (žiadne, PoC - existuje proof-of-concept, aktívne),
+technického dopadu (čiastočný alebo úplný), 
+automatizovateľnosti útoku a dopadu na misiu a verejné blaho~\cite{cisaSSVCguide}.
+Na obrázku \ref{fig:ssvc} možno vidieť tento strom.
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{images/ssvc_strom_full_sk.pdf}
+    \caption[Rozhodovací strom SSVC]{Rozhodovací strom SSVC (verzia CISA).
+             Spracované podľa~\cite{cisaSSVCguide}.}
+    \label{fig:ssvc}
+\end{figure}
+
+Nevýhodou SSVC je potreba prispôsobenia konkrétnej organizácii a manuálne, subjektívne
+posúdenie niektorých vstupov. Jeho kategorický výstup navyše neumožňuje agregáciu na
+úroveň zariadenia či organizácie.
+
+Konkrétny spôsob výpočtu a agregácie rizikového skóre, ktorý sme zvolili pre náš systém,
+opisujeme v kapitole \ref{kap:návrh}.
+
 \section{Obmedzenia párovania softvéru na zraniteľnosti}
 \label{sec:obmedzeniaParovania}
 
@@ -405,4 +517,5 @@ Pri týchto kontrolách komponent Notus namiesto spúšťania samostatného NASL
 pre každú zraniteľnosť načíta zoznam nainštalovaného softvéru a naraz ho porovná so zoznamom 
 známych zraniteľných programov pre daný operačný systém, čím urýchľuje detekciu zraniteľností~\cite{greenboneOpenvas}.
 
-napr. Wazuh, OpenVAS, Trivy,  podľa rozdelenia: agent vs. siet, open vs. commercial
+\subsection{Qualys}
+\label{subsec:qualys}

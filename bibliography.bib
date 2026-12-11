@@ -172,6 +172,116 @@
   note         = {Accessed: 2026-12-07}
 }
 
+@techreport{nist80030,
+  author      = {{Joint Task Force Transformation Initiative}},
+  title       = {Guide for Conducting Risk Assessments},
+  institution = {National Institute of Standards and Technology},
+  number      = {NIST Special Publication 800-30 Revision 1},
+  year        = {2012}, month = sep,
+  doi         = {10.6028/NIST.SP.800-30r1}
+}
+
+@inproceedings{koscinski2025conflicting,
+  author = {Koscinski, Viktoria and Nelson, Mark and Okutan, Ahmet and Falso, Robert and Mirakhorli, Mehdi},
+  title = {Conflicting Scores, Confusing Signals: An Empirical Study of Vulnerability Scoring Systems},
+  year = {2025},
+  isbn = {9798400715259},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  url = {https://doi.org/10.1145/3719027.3765210},
+  doi = {10.1145/3719027.3765210},
+  abstract = {Accurately assessing software vulnerabilities is essential for effective prioritization and remediation. While various scoring systems exist to support this task, their differing goals, methodologies and outputs often lead to inconsistent prioritization decisions. This work provides the first large-scale, outcome-linked empirical comparison of four publicly available vulnerability scoring systems: the Common Vulnerability Scoring System (CVSS), the Stakeholder-Specific Vulnerability Categorization (SSVC), the Exploit Prediction Scoring System (EPSS), and the Exploitability Index. We use a dataset of 600 real-world vulnerabilities derived from four months of Microsoft's Patch Tuesday disclosures to investigate the relationships between these scores, evaluate how they support vulnerability management task, how these scores categorize vulnerabilities across triage tiers, and assess their ability to capture the real-world exploitation risk. Our findings reveal significant disparities in how scoring systems rank the same vulnerabilities, with implications for organizations relying on these metrics to make data-driven, risk-based decisions. We provide insights into the alignment and divergence of these systems, highlighting the need for more transparent and consistent exploitability, risk, and severity assessments.},
+  booktitle = {Proceedings of the 2025 ACM SIGSAC Conference on Computer and Communications Security},
+  pages = {1904–1918},
+  numpages = {15},
+  keywords = {severity scoring, vulnerability management, vulnerability triage},
+  location = {Taipei, Taiwan},
+  series = {CCS '25}
+}
+
+@misc{cvssFAQv4,
+  author       = {{FIRST}},
+  title        = {Common Vulnerability Scoring System v4.0: Frequently Asked Questions (FAQ)},
+  year         = {2026},
+  howpublished = {\url{https://www.first.org/cvss/v4-0/faq}}
+}
+@misc{firstEPSSUsing,
+  author       = {{FIRST}},
+  title        = {Using EPSS},
+  year         = {2026},
+  howpublished = {\url{https://www.first.org/epss/using-epss}}
+}
+
+@article{homer2013aggregating,
+  author = {Homer, John and Zhang, Su and Ou, Xinming and Schmidt, David and Du, Yanhui and Rajagopalan, S. Raj and Singhal, Anoop},
+  title = {Aggregating vulnerability metrics in enterprise networks using attack graphs},
+  year = {2013},
+  issue_date = {July 2013},
+  publisher = {IOS Press},
+  address = {NLD},
+  volume = {21},
+  number = {4},
+  issn = {0926-227X},
+  abstract = {Quantifying security risk is an important and yet difficult task in enterprise network security management. While metrics exist for individual software vulnerabilities, there is currently no standard way of aggregating such metrics. We present a model that can be used to aggregate vulnerability metrics in an enterprise network, producing quantitative metrics that measure the likelihood breaches can occur within a given network configuration. A clear semantic model for this aggregation is an important first step toward a comprehensive network security metric model. We utilize existing work in attack graphs and apply probabilistic reasoning to produce an aggregation that has clear semantics and sound computation. We ensure that shared dependencies between attack paths have a proportional effect on the final calculation. We correctly reason over cycles, ensuring that privileges are evaluated without any self-referencing effect. We introduce additional modeling artifacts in our probabilistic graphical model to capture and account for hidden correlations among exploit steps. The paper shows that a clear semantic model for aggregation is critical in interpreting the results, calibrating the metric model, and explaining insights gained from empirical evaluation. Our approach has been rigorously evaluated using a number of network models, as well as data from production systems.},
+  journal = {J. Comput. Secur.},
+  month = jul,
+  pages = {561–597},
+  numpages = {37},
+  keywords = {Vulnerability Metrics, Risk Assessment, Enterprise Network Security Management, Attack Graphs}
+}
+
+@INPROCEEDINGS {lei2022hybrid,
+  author = { Lei, Ming and Zhao, Lianying and Pourzandi, Makan and Moghaddam, Fereydoun Farrahi },
+  booktitle = { 2022 IEEE International Conference on Cloud Computing Technology and Science (CloudCom) },
+  title = {{ A Hybrid Decision-making Approach to Security Metrics Aggregation in Cloud Environments }},
+  year = {2022},
+  volume = {},
+  ISSN = {2330-2186},
+  pages = {178-185},
+  abstract = { In cybersecurity, being able to quantity the level of security has been a long quest so that decisions can be made toward improving security. Various metrics have been proposed and applied, which can usually be computed from collected measurements. However, only certain aspects of the target system are measured corresponding to the purpose the metrics were designed for, be it software vulnerabilities or configuration errors, thus lacking a concise and clear image of the overall security of a system for the practitioners to act on, especially when it comes to large-scale or complex systems.We argue that overall security metrics are defined by humans based on specific security goals before they can be computed. Therefore, we propose a hybrid approach to the aggregation of well-established individual security metrics by combining machine computation with human decision making. In particular, we modify the Analytic Hierarchy Process (AHP) to reach a group decision of selected “experts”, which can derive the weights of individual metrics for their aggregation. We showcase its feasibility by selecting several common metrics to measure the target systems in our testbed, and conducting an AHP survey with seventeen experts. The resulted overall security score for the target systems shows how our approach enables comparison of the overall security between those systems. By considering cloud-oriented settings, we also showcase how this approach can be applicable to today’s virtualized environments. },
+  keywords = {Measurement;Computers;Cloud computing;Measurement uncertainty;Analytic hierarchy process;Particle measurements;Software},
+  doi = {10.1109/CloudCom55334.2022.00034},
+  url = {https://doi.ieeecomputersociety.org/10.1109/CloudCom55334.2022.00034},
+  publisher = {IEEE Computer Society},
+  address = {Los Alamitos, CA, USA},
+  month =Dec
+}
+
+@INPROCEEDINGS{scott2025workstation,
+  author={Scott, Logan and Cohen, Jeremy},
+  booktitle={2025 IEEE International Carnahan Conference on Security Technology (ICCST)}, 
+  title={A Novel Vulnerability Prioritization Model for Workstation Endpoints with Context Intelligence}, 
+  year={2025},
+  volume={},
+  number={},
+  pages={1-6},
+  keywords={Time-frequency analysis;Accuracy;Scalability;Pipelines;Workstations;Cyber threat intelligence;Risk management;Computer security;Context modeling;Testing;Vulnerability prioritization;endpoint risk management;workstation security;CVSS;EPSS;CISA KEV;cyber threat intelligence;vulnerability management},
+  doi={10.1109/ICCST63435.2025.11293920}
+}
+
+@misc{qualysTruRisk,
+  author       = {{Qualys}},
+  title        = {Understanding Your TruRisk Score},
+  year         = {2026},
+  howpublished = {\url{https://docs.qualys.com/en/vmdr/latest/mergedProjects/risk_score/risk_score/understanding_your_trurisk_score.htm}},
+  note         = {Accessed: 2026-12-11}
+}
+
+@misc{cisaSSVC,
+  author       = {{Cybersecurity and Infrastructure Security Agency}},
+  title        = {Stakeholder-Specific Vulnerability Categorization (SSVC)},
+  year         = {2026},
+  howpublished = {\url{https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc}}
+}
+
+@misc{cisaSSVCguide,
+  author       = {{Cybersecurity and Infrastructure Security Agency}},
+  title        = {Stakeholder-Specific Vulnerability Categorization (SSVC) Guide},
+  year         = {2022},
+  month        = nov,
+  howpublished = {\url{https://www.cisa.gov/sites/default/files/publications/cisa-ssvc-guide%20508c.pdf}}
+}
+
 #######################
 
 
