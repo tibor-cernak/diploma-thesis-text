@@ -8,7 +8,6 @@ Zraniteľnosť je slabina v informačnom systéme, jeho bezpečnostných postupo
 Jej zneužitie môže mať za následok narušenie jedného alebo viacerých z troch hlavných pilierov informačnej bezpečnosti, a to sú
 dôvernosť, integrita a dostupnosť informácií, tiež známe pod pojmom CIA triáda (Confidentiality, Integrity, Availability).
 
-
 Súčasné organizácie prevádzkujú veľké množstvo zariadení, v ktorých sa inštalovaný softvér a jeho konfigurácia neustále mení.
 Táto dynamika je ešte viac posilnená zmenami v prostredí zraniteľností, kde sú nové zraniteľnosti objavované a verejne zverejňované denne.
 Nedostatočná inventarizácia a oneskorená detekcia zraniteľných verzií softvéru môže predstavovať významné bezpečnostné riziko.
@@ -446,10 +445,9 @@ k falošne pozitívnym aj falošne negatívnym výsledkom~\cite{wei2026banner}.
 \section{Prehľad existujúcich nástrojov}
 \label{sec:prehladExistujucichNastrojov}
 
-\subsection{Agentový a bezagentový prístup}
+\subsection{Prístupy k zberu údajov}
 Nástroje na zber údajov nainštalovaného softvéru na koncovom hosťovi vieme rozdeliť na dve skupiny:
 agentové a bezagentové.
-
 
 TODO: TU SA SPYTAT NA VALIDACIU DOKUMENTU SKOLITELA
 
@@ -478,8 +476,11 @@ Pri autentifikovanom skenovaní sa skener dokáže prihlásiť cez vzdialený pr
 systému, ako je napríklad nainštalovaný softvér, jeho verzie a konfigurácia.
 Teda autentifikované bezagentové skenovanie a agentový prístup majú spravidla podobný pohľad na systém.
 
-\subsection{Wazuh}
+\subsection{Vybrané nástroje}
+Pre ilustráciu uvádzame tri nástroje: agentový Wazuh a primárne sieťový OpenVAS
+(oba open-source) a komerčnú hybridnú platformu Qualys.
 
+\subsubsection{Wazuh}
 Wazuh je bezplatná open-source bezpečnostná platforma kombinujúca XDR (Extended Detection and Response) a 
 SIEM (Security Information and Event Management)~\cite{wazuhDocs}. Architektúra Wazuh sa skladá z častí:
 \begin{itemize}
@@ -497,7 +498,7 @@ Cyber Threat Intelligence (CTI), ktorá zhromažďuje údaje z rôznych zdrojov~
 Keď modul nájde zhodu medzi známou zraniteľnosťou a nainštalovaným softvérom na monitorovanom koncovom 
 zariadení, označí ju a vygeneruje upozornenie.
 
-\subsection{OpenVAS}
+\subsubsection{OpenVAS}
 
 OpenVAS je bezplatný open-source skener zraniteľností, vyvíjaný nemeckou firmou Greenbone. 
 Architektúra je rozdelená do troch hlavných častí:
@@ -516,6 +517,22 @@ Pri autentifikovanom skene sa skener prihlási do cieľového systému a spustí
 Pri týchto kontrolách komponent Notus namiesto spúšťania samostatného NASL skriptu
 pre každú zraniteľnosť načíta zoznam nainštalovaného softvéru a naraz ho porovná so zoznamom 
 známych zraniteľných programov pre daný operačný systém, čím urýchľuje detekciu zraniteľností~\cite{greenboneOpenvas}.
+Najnovšie verzie OpenVAS podporujú aj agentový prístup~\cite{greenboneAgents}. 
 
-\subsection{Qualys}
+\subsubsection{Qualys}
 \label{subsec:qualys}
+
+Qualys VMDR (Vulnerability Management, Detection and Response) je 
+komerčná cloudová platforma na správu zraniteľností~\cite{qualysVmdr}. 
+Jej proces pozostáva z nasledujúcich fáz:
+V prvej fáze správy aktív sa identifikujú aktíva a 
+zisťuje sa inventár a podrobnejšie informácie o aktívach. 
+Tieto údaje zbiera hybridne --- pomocou nainštalovaného agenta priamo na zariadení 
+(agentový prístup) alebo ako sieťový skener, či už cez autentifikované skenovanie alebo 
+bez prihlásenia (bezagentový prístup).
+Nasledujú fázy správy zraniteľností, detekcie a prioritizácie hrozieb
+a automatizovanej reakcie (napr. nasadenie záplat).
+Nevýhodou tohto riešenia je, že beží mimo prostredia organizácie, v cloude poskytovateľa.
+Citlivé údaje o IT infraštruktúre vrátane zoznamu zraniteľností sú tak uložené u tretej strany.
+
+\section{Zhodnotenie súčasného stavu}
