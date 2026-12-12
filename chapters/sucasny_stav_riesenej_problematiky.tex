@@ -122,7 +122,7 @@ CVSS skóre sa skladá a odvodzuje z troch skupín metrík (obrázok~\ref{fig:cv
 
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.9\textwidth]{images/cvss_3_1_metrics.pdf}
+    \includegraphics[width=\textwidth]{images/cvss_3_1_metrics.pdf}
     \caption[Skupiny metrík CVSS v3.1]{Skupiny metrík CVSS v3.1. Prevzaté z~\cite{firstCVSS31}.}
     \label{fig:cvssMetriky}
 \end{figure}
@@ -213,7 +213,8 @@ jednu zraniteľnosť v jeden deň, pričom vo viac než 1,6 milióna z nich bolo
   Spolu          & 416\,103 & 100\,\%   \\
   \hline
   \end{tabular}
-  \caption{Rozdelenie EPSS skóre naprieč publikovanými CVE k~1.\,12.\,2026. Vlastné spracovanie dát EPSS~\cite{firstEPSSData}.}
+  \caption[Rozdelenie EPSS skóre naprieč publikovanými CVE k~1.\,12.\,2026. Vlastné spracovanie dát EPSS]
+  {Rozdelenie EPSS skóre naprieč publikovanými CVE k~1.\,12.\,2026. Vlastné spracovanie dát EPSS~\cite{firstEPSSData}.}
   \label{tab:epssBands}
 \end{table}
 
@@ -261,7 +262,8 @@ reálne zneužívaných zraniteľností.
   EPSS v3   & 90,4\,\% & 15,3\,\% \\
   \hline
   \end{tabular}
-  \caption{Pri približne rovnakej námahe dosahuje EPSS v3 výrazne vyššie pokrytie než CVSS~\cite{jacobs2023exploit}.}
+  \caption[Pri približne rovnakej námahe dosahuje EPSS v3 výrazne vyššie pokrytie než CVSS]
+  {Pri približne rovnakej námahe dosahuje EPSS v3 výrazne vyššie pokrytie než CVSS~\cite{jacobs2023exploit}.}
   \label{tab:strategieNamaha}
 \end{table}
 
@@ -282,7 +284,8 @@ kritických zraniteľností osemnásobne oproti stratégii CVSS.
   EPSS v3   & 82,0\,\% & \ 7,3\,\% \\
   \hline
   \end{tabular}
-  \caption{Na dosiahnutie rovnakého pokrytia potrebuje EPSS v3 podstatne menšiu námahu než CVSS~\cite{jacobs2023exploit}.}
+  \caption[Na dosiahnutie rovnakého pokrytia potrebuje EPSS v3 podstatne menšiu námahu než CVSS]
+  {Na dosiahnutie rovnakého pokrytia potrebuje EPSS v3 podstatne menšiu námahu než CVSS~\cite{jacobs2023exploit}.}
   \label{tab:strategiePokrytie}
 \end{table}
 
@@ -536,3 +539,19 @@ Nevýhodou tohto riešenia je, že beží mimo prostredia organizácie, v cloude
 Citlivé údaje o IT infraštruktúre vrátane zoznamu zraniteľností sú tak uložené u tretej strany.
 
 \section{Zhodnotenie súčasného stavu}
+Správa zraniteľností je v dnešných IT prostrediach s veľkým počtom zariadení a neustále
+sa meniacim softvérom náročná úloha. Nezaplátaná zraniteľnosť môže byť zneužitá a narušiť
+chod organizácie, čo so sebou nesie aj značné finančné straty. Počet zraniteľností pritom
+rýchlo rastie~\cite{nistNVDGrowth2026}, zatiaľ čo zdroje bezpečnostných tímov na ich
+riešenie zostávajú obmedzené. Situáciu navyše zhoršuje, že organizácie zverejňujúce
+a obohacujúce záznamy o zraniteľnostiach nestíhajú držať tempo s týmto rastom, čím sa
+prehlbujú obmedzenia pri párovaní softvéru na jeho zraniteľnosti~\cite{albedah2026metadata}.
+Prioritizácia sa tak stáva nevyhnutnou, pričom sa ukazuje, že klasické systémy ako CVSS
+na ňu samy osebe nestačia a je potrebné zohľadniť aj pravdepodobnosť a dôkazy o zneužití
+(EPSS, KEV) a kontext aktíva.
+Existujúce nástroje majú svoje obmedzenia --- napríklad ukladanie citlivých údajov u tretej
+strany pri cloudových riešeniach, alebo rozsiahlosť platformy, ktorá môže byť pre menšie
+organizácie zbytočne komplexná.
+
+Na základe týchto zistení v tejto práci navrhujeme a implementujeme vlastný systém,
+ktorého návrh podrobne opisujeme v kapitole~\ref{kap:návrh}.

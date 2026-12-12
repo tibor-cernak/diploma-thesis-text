@@ -1,0 +1,83 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram name="CVSS 3.1" id="cvss31">
+    <mxGraphModel dx="900" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1550" pageHeight="560" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ================= ZÁKLADNÁ SKUPINA ================= -->
+        <mxCell id="base" value="Základná skupina metrík" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=26;container=1;collapsible=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="560" height="470" as="geometry" />
+        </mxCell>
+
+        <!-- Zneužiteľnosť (pod-skupina) -->
+        <mxCell id="expl" value="Zneužiteľnosť" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=24;container=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#666666;spacingTop=8;" vertex="1" parent="base">
+          <mxGeometry x="25" y="75" width="340" height="265" as="geometry" />
+        </mxCell>
+        <mxCell id="av" value="Vektor útoku (AV)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;spacingLeft=6;fontSize=24;" vertex="1" parent="expl">
+          <mxGeometry x="12" y="52" width="320" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="ac" value="Zložitosť útoku (AC)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;spacingLeft=6;fontSize=24;" vertex="1" parent="expl">
+          <mxGeometry x="12" y="100" width="320" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="pr" value="Požadované oprávnenia (PR)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;spacingLeft=6;fontSize=24;" vertex="1" parent="expl">
+          <mxGeometry x="12" y="148" width="320" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="ui" value="Interakcia používateľa (UI)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;spacingLeft=6;fontSize=24;" vertex="1" parent="expl">
+          <mxGeometry x="12" y="196" width="320" height="42" as="geometry" />
+        </mxCell>
+
+        <!-- Dopad (pod-skupina) -->
+        <mxCell id="impact" value="Dopad" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=24;container=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#666666;spacingTop=8;" vertex="1" parent="base">
+          <mxGeometry x="385" y="75" width="150" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="c" value="Dôvernosť (C)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;spacingLeft=6;fontSize=24;" vertex="1" parent="impact">
+          <mxGeometry x="12" y="52" width="130" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="i" value="Integrita (I)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;spacingLeft=6;fontSize=24;" vertex="1" parent="impact">
+          <mxGeometry x="12" y="100" width="130" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="a" value="Dostupnosť (A)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;spacingLeft=6;fontSize=24;" vertex="1" parent="impact">
+          <mxGeometry x="12" y="148" width="130" height="42" as="geometry" />
+        </mxCell>
+
+        <!-- Rozsah -->
+        <mxCell id="scope" value="Rozsah (S)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=24;fillColor=#F5F5F5;strokeColor=#666666;" vertex="1" parent="base">
+          <mxGeometry x="180" y="360" width="220" height="56" as="geometry" />
+        </mxCell>
+
+        <!-- ================= ČASOVÁ SKUPINA ================= -->
+        <mxCell id="temp" value="Časová skupina metrík" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=26;container=1;collapsible=0;fillColor=#D5E8D4;strokeColor=#82B366;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="640" y="40" width="430" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="e" value="Vyspelosť exploitu (E)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;spacingLeft=6;fontSize=24;" vertex="1" parent="temp">
+          <mxGeometry x="18" y="72" width="395" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="rl" value="Úroveň nápravy (RL)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;spacingLeft=6;fontSize=24;" vertex="1" parent="temp">
+          <mxGeometry x="18" y="120" width="395" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="rc" value="Dôveryhodnosť hlásenia (RC)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;spacingLeft=6;fontSize=24;" vertex="1" parent="temp">
+          <mxGeometry x="18" y="168" width="395" height="42" as="geometry" />
+        </mxCell>
+
+        <!-- ================= ENVIRONMENTÁLNA SKUPINA ================= -->
+        <mxCell id="env" value="Environmentálna skupina metrík" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=26;container=1;collapsible=0;fillColor=#FFE6CC;strokeColor=#D79B00;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="40" width="440" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="mod" value="Modifikované základné metriky" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;spacingLeft=6;fontSize=24;" vertex="1" parent="env">
+          <mxGeometry x="18" y="72" width="405" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="cr" value="Požiadavka na dôvernosť (CR)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;spacingLeft=6;fontSize=24;" vertex="1" parent="env">
+          <mxGeometry x="18" y="120" width="405" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="ir" value="Požiadavka na integritu (IR)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;spacingLeft=6;fontSize=24;" vertex="1" parent="env">
+          <mxGeometry x="18" y="168" width="405" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="ar" value="Požiadavka na dostupnosť (AR)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;spacingLeft=6;fontSize=24;" vertex="1" parent="env">
+          <mxGeometry x="18" y="216" width="405" height="42" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

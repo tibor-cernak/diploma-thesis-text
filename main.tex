@@ -38,6 +38,10 @@
 
 % balicek pre matematicke prostredia a vyrazy
 \usepackage{amsmath}
+\usepackage{longtable}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,backgrounds}
 
 % prikaz \uv pre slovenske uvodzovky („...“)
 % (niektore verzie babel ho definuju samy, preto \providecommand)
@@ -218,6 +222,7 @@ Slovak language).
 % -------------------
 % --- Zoznamy tabuliek, obrázkov, skratiek, slovník - nepovinné
 % -------------------
+\input{chapters/skratky.tex}
 
 \newpage
 
@@ -235,6 +240,8 @@ Slovak language).
 \input{chapters/sucasny_stav_riesenej_problematiky.tex}
 
 \input{chapters/navrh.tex}
+
+\input{chapters/vyskum.tex}
 
 \input{chapters/zaver.tex}
 

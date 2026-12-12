@@ -1,0 +1,78 @@
+\chapter{Výsledky}
+\label{kap:vysledky}
+\section{Testovacie prostredie}
+\label{sec:testovacieProstredie}
+Navrhnutý systém sme testovali v dvoch prostrediach. Prvým bolo lokálne prostredie
+postavené na virtualizácii, ktoré umožnilo kontrolované a opakovateľné scenáre. Druhým
+bolo reálne nasadenie v (TODO doplnit kde) kde systém bežal v produkčných podmienkach
+s~väčším počtom zariadení.
+
+
+\subsection{Lokálne prostredie}
+\label{subsec:lokalneProstredie}
+Lokálne prostredie sme postavili na virtualizácii. Jednotlivé zariadenia fleetu
+predstavovali virtuálne stroje spravované nástrojom libvirt nad hypervízorom KVM/QEMU.
+Každý scenár tak bolo možné zostaviť, spustiť a~po skončení vrátiť do čistého stavu pomocou
+snímok (snapshotov), čím sme dosiahli opakovateľnosť testov. Jednotlivé sieťové segmenty sme
+simulovali pomocou virtuálnych sietí libvirt ako oddelené podsiete za NAT. Keďže sme súčasne
+prevádzkovali viacero podobných virtuálnych strojov, využili sme Kernel Same-page Merging
+(KSM), ktorý zlučovaním identických pamäťových stránok znižuje spotrebu operačnej pamäte
+hostiteľa.
+Zloženie testovacieho fleetu sme volili tak, aby odrážalo reálne rozloženie operačných
+systémov. Podľa služby StatCounter tvorí v~Európe na stolných počítačoch väčšinu Windows
+(približne 70\,\%), nasleduje macOS (okolo 15\,\%) a~Linux (približne 4--5\,\%)~\cite{statcounterEuropeOS}.
+Preto v~scenároch prevažujú zariadenia s~operačným systémom Windows.
+Do fleetu sme zaradili aj Linux, keďže vo verejnom sektore je badateľný posun k~open-source
+operačným systémom. Napríklad francúzska Gendarmerie migrovala svoje pracovné stanice na
+Linux (distribúcia GendBuntu) a~patrila medzi najväčšie verejné inštitúcie v~Európe
+používajúce open-source softvér na takmer všetkých staniciach~\cite{osorGendarmerie}.
+Operačný systém macOS sme do testovania nezahrnuli: navrhnutý agent v~súčasnosti podporuje
+zber inventára na Windows a~Linuxe, pričom macOS by vyžadoval samostatný zberový modul.
+Prostredie sme rozdelili do troch scenárov, ktoré napodobňujú organizácie rôznej veľkosti
+a~zloženia. Konkrétne zloženie každého scenára opisujeme v~príslušnej časti výsledkov.
+
+
+\subsection{Reálne nasadenie}
+\label{subsec:realneNasadenie}
+% TODO: doplniť opis produkčného prostredia (kde, koľko zariadení, aké siete)
+
+
+\section{Výsledky z lokálneho prostredia}
+\label{sec:vysledkyLokalne}
+
+\subsection{Scenár 1: základné nasadenie}
+\label{subsec:scenar1}
+Prvý scenár predstavoval malé prostredie s tromi zariadeniami v jednej podsieti: serverom
+s~operačným systémom Windows Server, pracovnou stanicou s~Windows a notebookom s~Windows.
+Slúžil ako základné overenie celého reťazca --- zberu inventára, párovania na zraniteľnosti
+a výpočtu rizikového skóre.
+% výsledky scenára
+
+\subsection{Scenár 2: segmentovaná sieť}
+\label{subsec:scenar2}
+Druhý scenár pozostával z dvanástich zariadení rozdelených do viacerých podsietí, vrátane
+servera s~operačným systémom Linux a kombinácie pracovných staníc. Rozdelenie do podsietí
+umožnilo overiť sieťové funkcie systému --- nahlasovanie zariadení naprieč segmentmi,
+automatické zaraďovanie do skupín podľa IP rozsahu a hranice objavovania nespravovaných
+zariadení.
+% výsledky scenára
+
+\subsection{Scenár 3: heterogénne prostredie}
+\label{subsec:scenar3}
+Tretí scenár kombinoval operačné systémy Windows aj Linux --- dve zariadenia s~Windows
+a niekoľko zariadení s~Linuxom. Overili sme tým, že párovanie na zraniteľnosti funguje pre
+oba druhy inventára: aplikácie zozbierané z~registra systému Windows aj balíky z~linuxových
+správcov balíkov.
+% výsledky scenára
+
+\subsection{Správanie rizikového skóre}
+\label{subsec:spravanieSkore}
+% patch -> pokles; nová zraniteľnosť -> nárast; zraniteľná VM -> vysoké skóre;
+% vplyv asset criticality
+
+\section{Výsledky z reálneho nasadenia}
+\label{sec:vysledkyRealne}
+
+\section{Diskusia výsledkov}
+\label{sec:diskusiaVysledkov}
+% kedy riešenie funguje a kedy nie (vrátane hranice ARP ako zdokumentovaného limitu)
