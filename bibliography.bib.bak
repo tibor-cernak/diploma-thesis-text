@@ -1,0 +1,353 @@
+@book{magnusson2020practical,
+  title     = {Practical Vulnerability Management: A Strategic Approach to Managing Cyber Risk},
+  author    = {Magnusson, Andrew},
+  year      = {2020},
+  publisher = {No Starch Press},
+  isbn      = {9781593279882},
+  pages     = {192}
+}
+
+@misc{cvePartners,
+    author       = {{CVE Program}},
+    title        = {{CVE} Program Partners},
+    year         = {2026},
+    howpublished = {\url{https://www.cve.org/PartnerInformation/ListofPartners}},
+}
+
+@techreport{cheikes2011cpe23,
+  author      = {Cheikes, Brant and Waltermire, David A. and Scarfone, Karen},
+  title       = {Common Platform Enumeration: Naming Specification Version 2.3},
+  institution = {National Institute of Standards and Technology},
+  type        = {NIST Interagency/Internal Report (NISTIR)},
+  number      = {7695},
+  year        = {2011},
+  month       = aug,
+  url         = {https://www.nist.gov/publications/common-platform-enumeration-naming-specification-version-23}
+}
+
+@misc{mitreCWE,
+  author       = {{The MITRE Corporation}},
+  title        = {{CWE} -- {Common Weakness Enumeration}},
+  year         = {2026},
+  howpublished = {\url{https://cwe.mitre.org/}}
+}
+
+@misc{firstCVSS31,
+    author       = {{FIRST.org}},
+    title        = {Common Vulnerability Scoring System Version 3.1: Specification Document},
+    year         = {2019},
+    howpublished = {\url{https://www.first.org/cvss/v3.1/specification-document}}
+  }
+
+
+@INPROCEEDINGS{jacobs2023exploit,
+  author={Jacobs, Jay and Romanosky, Sasha and Suciu, Octavian and Edwards, Ben and Sarabi, Armin},
+  booktitle={2023 IEEE European Symposium on Security and Privacy Workshops (EuroS\&PW)},
+  title={Enhancing Vulnerability Prioritization: Data-Driven Exploit Predictions with Community-Driven Insights}, 
+  year={2023},
+  volume={},
+  number={},
+  pages={194-206},
+  keywords={Industries;Soft sensors;Current measurement;Machine learning;Organizations;Predictive models;Size measurement;vulnerability prioritization;exploit prediction;vulnerabilities;exploits;machine learning},
+  doi={10.1109/EuroSPW59978.2023.00027}
+}
+
+@article{10.1145/3436242,
+  author = {Jacobs, Jay and Romanosky, Sasha and Edwards, Benjamin and Adjerid, Idris and Roytman, Michael},
+  title = {Exploit Prediction Scoring System (EPSS)},
+  year = {2021},
+  issue_date = {September 2021},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  volume = {2},
+  number = {3},
+  url = {https://doi.org/10.1145/3436242},
+  doi = {10.1145/3436242},
+  abstract = {Despite the large investments in information security technologies and research over the past decades, the information security industry is still immature when it comes to vulnerability management. In particular, the prioritization of remediation efforts within vulnerability management programs predominantly relies on a mixture of subjective expert opinion and severity scores. Compounding the need for prioritization is the increase in the number of vulnerabilities the average enterprise has to remediate. This article describes the first open, data-driven framework for assessing vulnerability threat, that is, the probability that a vulnerability will be exploited in the wild within the first 12 months after public disclosure. This scoring system has been designed to be simple enough to be implemented by practitioners without specialized tools or software yet provides accurate estimates (ROC AUC = 0.838) of exploitation. Moreover, the implementation is flexible enough that it can be updated as more, and better, data becomes available. We call this system the Exploit Prediction Scoring System (EPSS).},
+  journal = {Digital Threats},
+  month = jul,
+  articleno = {20},
+  numpages = {17},
+  keywords = {EPSS, Vulnerability management, machine learning, vulnerability exploits}
+}
+
+@misc{nistNVDGrowth2026,
+  author       = {{National Institute of Standards and Technology}},
+  title        = {{NIST} Updates {NVD} Operations to Address Record {CVE} Growth},
+  year         = {2026},
+  howpublished = {\url{https://www.nist.gov/news-events/news/2026/04/nist-updates-nvd-operations-address-record-cve-growth}}
+}
+
+@misc{firstEPSSHowItWorks,
+  author       = {{FIRST.org}},
+  title        = {{EPSS}: How {EPSS} Works},
+  howpublished = {\url{https://www.first.org/epss/how-it-works}},
+  year         = {2026}
+}
+
+@misc{firstEPSSData,
+  author       = {{FIRST.org}},
+  title        = {{EPSS} Data and Statistics},
+  howpublished = {\url{https://www.first.org/epss/data}},
+  year         = {2026}
+}
+
+@misc{firstEPSSPercentile,
+  author       = {{FIRST.org}},
+  title        = {Understanding {EPSS} Probabilities and Percentiles},
+  howpublished = {\url{https://www.first.org/epss/articles/prob_percentile_bins}},
+  year         = {2026}
+}
+
+@misc{cisaKEV,
+  author       = {{Cybersecurity and Infrastructure Security Agency}},
+  title        = {Known Exploited Vulnerabilities Catalog},
+  howpublished = {\url{https://www.cisa.gov/known-exploited-vulnerabilities-catalog}},
+  year         = {2026}
+}
+
+
+@inproceedings{albedah2026metadata,
+  author    = {Albedah, Eman and Gashi, Ilir and Howe, Jacob M.},
+  title     = {Vulnerability Metadata Availability Gap},
+  booktitle = {2026 IEEE 37th International Symposium on Software Reliability Engineering (ISSRE)},
+  year      = {2026},
+  address   = {Limassol, Cyprus},
+  publisher = {IEEE}
+}
+
+@inproceedings{wei2026banner,
+  author = {Wei, Xingshen and Zhang, Xiao and Jiang, Xiyu and You, Lizhao},
+  title = {Semantics-Aware Subtree Retrieval for Scalable Service-Banner-to-CVE Mapping in Vulnerability Discovery},
+  year = {2026},
+  isbn = {9798400721953},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  url = {https://doi.org/10.1145/3803633.3803650},
+  doi = {10.1145/3803633.3803650},
+  abstract = {SB-based vulnerability discovery associates observed software evidence with NVD CVEs via Common Platform Enumeration (CPE) matching. However, SB-to-CPE normalization is often inaccurate due to noisy banners and brittle LCS-style similarity under aliases, abbreviations, and token reordering. Moreover, incremental construction makes unseen queries expensive, as they trigger global search over the NVD space. To address these issues, we propose a new semantics-aware SB-to-CVE mapping framework that transforms global search into subtree retrieval. Our approach pre-builds an NVD CPE trie indexed by CPE fields to systematically prune the search space for inexact queries, and applies a weighted fuzzy matching scheme that combines token-level similarity, partial matching, and normalization to better capture semantic equivalences. Using 1,000 NVD CVE entries and synthesized queries derived from common CPE identification errors, our method achieves a 100.0\% hit rate and 94.0\% accuracy, substantially outperforming state-of-the-art incremental trie with LCS-based matching, while being about 6.5 {\texttimes} faster and increasingly advantageous as the database grows.},
+  booktitle = {Proceedings of the 2026 6th International Conference on Computer Network Security and Software Engineering},
+  pages = {113–119},
+  numpages = {7},
+  keywords = {Vulnerability Discovery, CPE Matching, Service Banner, Fuzzy Matching, Trie Index, CVE, NVD},
+  location = {Qingdao, China},
+  series = {CNSSE '26}
+}
+
+@techreport{souppaya2013patch,
+  author      = {Souppaya, Murugiah and Scarfone, Karen},
+  title       = {Guide to Enterprise Patch Management Technologies},
+  institution = {National Institute of Standards and Technology},
+  type        = {NIST Special Publication},
+  number      = {800-40 Revision 3},
+  year        = {2013},
+  month       = jul,
+  address     = {Gaithersburg, MD},
+  doi         = {10.6028/NIST.SP.800-40r3},
+  note        = {\url{https://doi.org/10.6028/NIST.SP.800-40r3}}
+}
+
+@misc{wazuhDocs,
+  author       = {{Wazuh}},
+  title        = {Wazuh Documentation},
+  year         = {2026},
+  howpublished = {\url{https://documentation.wazuh.com/current/}},
+  note         = {Accessed: 2026-12-07}
+}
+
+
+@misc{greenboneOpenvas,
+  author       = {{Greenbone AG}},
+  title        = {Greenbone Community Edition: Architecture},
+  year         = {2026},
+  howpublished = {\url{https://greenbone.github.io/docs/latest/architecture.html}},
+  note         = {Accessed: 2026-12-07}
+}
+
+@misc{greenboneAgents,
+  author       = {{Greenbone AG}},
+  title        = {Performing Agent-Based Scans},
+  year         = {2026},
+  howpublished = {\url{https://docs.greenbone.net/GSM-Manual/gos-25.0/en/agents.html}},
+  note         = {Accessed: 2026-12-11}
+}
+
+
+@misc{greenboneScanning,
+  author       = {{Greenbone AG}},
+  title        = {Greenbone Enterprise Appliance Manual: Scanning a System},
+  year         = {2026},
+  howpublished = {\url{https://docs.greenbone.net/GSM-Manual/gos-25.0/en/scanning.html}},
+  note         = {Accessed: 2026-12-07}
+}
+
+@techreport{nist80030,
+  author      = {{Joint Task Force Transformation Initiative}},
+  title       = {Guide for Conducting Risk Assessments},
+  institution = {National Institute of Standards and Technology},
+  number      = {NIST Special Publication 800-30 Revision 1},
+  year        = {2012}, month = sep,
+  doi         = {10.6028/NIST.SP.800-30r1}
+}
+
+@inproceedings{koscinski2025conflicting,
+  author = {Koscinski, Viktoria and Nelson, Mark and Okutan, Ahmet and Falso, Robert and Mirakhorli, Mehdi},
+  title = {Conflicting Scores, Confusing Signals: An Empirical Study of Vulnerability Scoring Systems},
+  year = {2025},
+  isbn = {9798400715259},
+  publisher = {Association for Computing Machinery},
+  address = {New York, NY, USA},
+  url = {https://doi.org/10.1145/3719027.3765210},
+  doi = {10.1145/3719027.3765210},
+  abstract = {Accurately assessing software vulnerabilities is essential for effective prioritization and remediation. While various scoring systems exist to support this task, their differing goals, methodologies and outputs often lead to inconsistent prioritization decisions. This work provides the first large-scale, outcome-linked empirical comparison of four publicly available vulnerability scoring systems: the Common Vulnerability Scoring System (CVSS), the Stakeholder-Specific Vulnerability Categorization (SSVC), the Exploit Prediction Scoring System (EPSS), and the Exploitability Index. We use a dataset of 600 real-world vulnerabilities derived from four months of Microsoft's Patch Tuesday disclosures to investigate the relationships between these scores, evaluate how they support vulnerability management task, how these scores categorize vulnerabilities across triage tiers, and assess their ability to capture the real-world exploitation risk. Our findings reveal significant disparities in how scoring systems rank the same vulnerabilities, with implications for organizations relying on these metrics to make data-driven, risk-based decisions. We provide insights into the alignment and divergence of these systems, highlighting the need for more transparent and consistent exploitability, risk, and severity assessments.},
+  booktitle = {Proceedings of the 2025 ACM SIGSAC Conference on Computer and Communications Security},
+  pages = {1904–1918},
+  numpages = {15},
+  keywords = {severity scoring, vulnerability management, vulnerability triage},
+  location = {Taipei, Taiwan},
+  series = {CCS '25}
+}
+
+@misc{cvssFAQv4,
+  author       = {{FIRST}},
+  title        = {Common Vulnerability Scoring System v4.0: Frequently Asked Questions (FAQ)},
+  year         = {2026},
+  howpublished = {\url{https://www.first.org/cvss/v4-0/faq}}
+}
+@misc{firstEPSSUsing,
+  author       = {{FIRST}},
+  title        = {Using EPSS},
+  year         = {2026},
+  howpublished = {\url{https://www.first.org/epss/using-epss}}
+}
+
+@article{homer2013aggregating,
+  author = {Homer, John and Zhang, Su and Ou, Xinming and Schmidt, David and Du, Yanhui and Rajagopalan, S. Raj and Singhal, Anoop},
+  title = {Aggregating vulnerability metrics in enterprise networks using attack graphs},
+  year = {2013},
+  issue_date = {July 2013},
+  publisher = {IOS Press},
+  address = {NLD},
+  volume = {21},
+  number = {4},
+  issn = {0926-227X},
+  abstract = {Quantifying security risk is an important and yet difficult task in enterprise network security management. While metrics exist for individual software vulnerabilities, there is currently no standard way of aggregating such metrics. We present a model that can be used to aggregate vulnerability metrics in an enterprise network, producing quantitative metrics that measure the likelihood breaches can occur within a given network configuration. A clear semantic model for this aggregation is an important first step toward a comprehensive network security metric model. We utilize existing work in attack graphs and apply probabilistic reasoning to produce an aggregation that has clear semantics and sound computation. We ensure that shared dependencies between attack paths have a proportional effect on the final calculation. We correctly reason over cycles, ensuring that privileges are evaluated without any self-referencing effect. We introduce additional modeling artifacts in our probabilistic graphical model to capture and account for hidden correlations among exploit steps. The paper shows that a clear semantic model for aggregation is critical in interpreting the results, calibrating the metric model, and explaining insights gained from empirical evaluation. Our approach has been rigorously evaluated using a number of network models, as well as data from production systems.},
+  journal = {J. Comput. Secur.},
+  month = jul,
+  pages = {561–597},
+  numpages = {37},
+  keywords = {Vulnerability Metrics, Risk Assessment, Enterprise Network Security Management, Attack Graphs}
+}
+
+@INPROCEEDINGS {lei2022hybrid,
+  author = { Lei, Ming and Zhao, Lianying and Pourzandi, Makan and Moghaddam, Fereydoun Farrahi },
+  booktitle = { 2022 IEEE International Conference on Cloud Computing Technology and Science (CloudCom) },
+  title = {{ A Hybrid Decision-making Approach to Security Metrics Aggregation in Cloud Environments }},
+  year = {2022},
+  volume = {},
+  ISSN = {2330-2186},
+  pages = {178-185},
+  abstract = { In cybersecurity, being able to quantity the level of security has been a long quest so that decisions can be made toward improving security. Various metrics have been proposed and applied, which can usually be computed from collected measurements. However, only certain aspects of the target system are measured corresponding to the purpose the metrics were designed for, be it software vulnerabilities or configuration errors, thus lacking a concise and clear image of the overall security of a system for the practitioners to act on, especially when it comes to large-scale or complex systems.We argue that overall security metrics are defined by humans based on specific security goals before they can be computed. Therefore, we propose a hybrid approach to the aggregation of well-established individual security metrics by combining machine computation with human decision making. In particular, we modify the Analytic Hierarchy Process (AHP) to reach a group decision of selected “experts”, which can derive the weights of individual metrics for their aggregation. We showcase its feasibility by selecting several common metrics to measure the target systems in our testbed, and conducting an AHP survey with seventeen experts. The resulted overall security score for the target systems shows how our approach enables comparison of the overall security between those systems. By considering cloud-oriented settings, we also showcase how this approach can be applicable to today’s virtualized environments. },
+  keywords = {Measurement;Computers;Cloud computing;Measurement uncertainty;Analytic hierarchy process;Particle measurements;Software},
+  doi = {10.1109/CloudCom55334.2022.00034},
+  url = {https://doi.ieeecomputersociety.org/10.1109/CloudCom55334.2022.00034},
+  publisher = {IEEE Computer Society},
+  address = {Los Alamitos, CA, USA},
+  month =Dec
+}
+
+@INPROCEEDINGS{scott2025workstation,
+  author={Scott, Logan and Cohen, Jeremy},
+  booktitle={2025 IEEE International Carnahan Conference on Security Technology (ICCST)}, 
+  title={A Novel Vulnerability Prioritization Model for Workstation Endpoints with Context Intelligence}, 
+  year={2025},
+  volume={},
+  number={},
+  pages={1-6},
+  keywords={Time-frequency analysis;Accuracy;Scalability;Pipelines;Workstations;Cyber threat intelligence;Risk management;Computer security;Context modeling;Testing;Vulnerability prioritization;endpoint risk management;workstation security;CVSS;EPSS;CISA KEV;cyber threat intelligence;vulnerability management},
+  doi={10.1109/ICCST63435.2025.11293920}
+}
+
+@misc{qualysTruRisk,
+  author       = {{Qualys}},
+  title        = {Understanding Your TruRisk Score},
+  year         = {2026},
+  howpublished = {\url{https://docs.qualys.com/en/vmdr/latest/mergedProjects/risk_score/risk_score/understanding_your_trurisk_score.htm}},
+  note         = {Accessed: 2026-12-11}
+}
+
+@misc{cisaSSVC,
+  author       = {{Cybersecurity and Infrastructure Security Agency}},
+  title        = {Stakeholder-Specific Vulnerability Categorization (SSVC)},
+  year         = {2026},
+  howpublished = {\url{https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc}}
+}
+
+@misc{cisaSSVCguide,
+  author       = {{Cybersecurity and Infrastructure Security Agency}},
+  title        = {Stakeholder-Specific Vulnerability Categorization (SSVC) Guide},
+  year         = {2022},
+  month        = nov,
+  howpublished = {\url{https://www.cisa.gov/sites/default/files/publications/cisa-ssvc-guide%20508c.pdf}}
+}
+
+@misc{qualysVmdr,
+  author       = {{Qualys}},
+  title        = {{VMDR} --- Vulnerability Management, Detection and Response},
+  year         = {2026},
+  howpublished = {\url{https://www.qualys.com/apps/vulnerability-management-detection-response/}},
+  note         = {Accessed: 2026-12-11}
+}
+
+
+@misc{statcounterEuropeOS,
+  author       = {{StatCounter}},
+  title        = {Desktop Operating System Market Share --- Europe},
+  year         = {2026},
+  howpublished = {\url{https://gs.statcounter.com/os-market-share/desktop/europe}},
+  note         = {Accessed: 2026-12-11}
+}
+
+@misc{osorGendarmerie,
+  author       = {{European Commission}},
+  title        = {Open Source Observatory ({OSOR}): France Country Report},
+  year         = {2026},
+  howpublished = {\url{https://interoperable-europe.ec.europa.eu/sites/default/files/inline-files/2026-france-osor-country-report_0.pdf}},
+  note         = {Accessed: 2026-12-11}
+}
+
+#######################
+
+
+
+@ARTICLE{shimizu2026vulnerability,
+  author={Shimizu, Naoyuki and Hashimoto, Masaki},
+  journal={IEEE Access}, 
+  title={Vulnerability Management Chaining: An Integrated Framework for Efficient Cybersecurity Risk Prioritization}, 
+  year={2026},
+  volume={14},
+  number={},
+  pages={31407-31424},
+  keywords={Organizations;Computer security;Machine learning;Faces;Predictive models;Decision trees;Vectors;Feature extraction;Uncertainty;Reviews;Vulnerability management;CVSS;EPSS;KEV;threat intelligence;cybersecurity risk assessment;decision trees;security prioritization},
+  doi={10.1109/ACCESS.2026.3665768}
+}
+
+@article{le2022survey,
+      author = {Le, Triet H. M. and Chen, Huaming and Babar, M. Ali},
+      title = {A Survey on Data-driven Software Vulnerability Assessment and Prioritization},
+      year = {2022},
+      issue_date = {May 2023},
+      publisher = {Association for Computing Machinery},
+      address = {New York, NY, USA},
+      volume = {55},
+      number = {5},
+      issn = {0360-0300},
+      url = {https://doi.org/10.1145/3529757},
+      doi = {10.1145/3529757},
+      abstract = {Software Vulnerabilities (SVs) are increasing in complexity and scale, posing great security risks to many software systems. Given the limited resources in practice, SV assessment and prioritization help practitioners devise optimal SV mitigation plans based on various SV characteristics. The surges in SV data sources and data-driven techniques such as Machine Learning and Deep Learning have taken SV assessment and prioritization to the next level. Our survey provides a taxonomy of the past research efforts and highlights the best practices for data-driven SV assessment and prioritization. We also discuss the current limitations and propose potential solutions to address such issues.},
+      journal = {ACM Comput. Surv.},
+      month = dec,
+      articleno = {100},
+      numpages = {39},
+      keywords = {Software vulnerability, Vulnerability assessment and prioritization}
+}
